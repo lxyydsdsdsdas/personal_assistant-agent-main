@@ -1,0 +1,89 @@
+{
+  "name": "personal-assistant-agent-desktop",
+  "version": "0.1.0",
+  "description": "Personal Assistant Agent Desktop Client",
+  "main": "main.js",
+  "type": "commonjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build:webui": "npm --prefix ../webui run build",
+    "start:fresh": "npm run build:webui && electron .",
+    "dist:win": "electron-builder --win nsis portable",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "electron": "^42.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "local.personal-assistant-agent",
+    "productName": "Personal Assistant Agent",
+    "asar": true,
+    "directories": {
+      "output": "../dist/windows"
+    },
+    "files": [
+      "main.js",
+      "pet.js",
+      "preload.js",
+      "server.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../dist/backend/personal-assistant-agent-backend",
+        "to": "backend"
+      },
+      {
+        "from": "../templates",
+        "to": "app-resources/templates",
+        "filter": [
+          "**/*",
+          "!**/*.local.md"
+        ]
+      },
+      {
+        "from": "../skills",
+        "to": "app-resources/skills"
+      },
+      {
+        "from": "../assets",
+        "to": "app-resources/assets"
+      },
+      {
+        "from": "../desktop-pet",
+        "to": "app-resources/desktop-pet",
+        "filter": [
+          "preload.js",
+          "renderer.html",
+          "renderer.css",
+          "renderer.js",
+          "event-mapper.js",
+          "idle-scenes.js"
+        ]
+      },
+      {
+        "from": "../webui/dist",
+        "to": "app-resources/webui/dist"
+      },
+      {
+        "from": "../model_config.example.json",
+        "to": "app-resources/model_config.example.json"
+      }
+    ],
+    "win": {
+      "icon": "../assets/brand/favicon.ico",
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "artifactName": "${productName}-Setup-${version}-${arch}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}-${arch}.${ext}"
+    }
+  }
+}

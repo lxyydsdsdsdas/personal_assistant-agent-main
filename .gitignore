@@ -1,0 +1,29 @@
+.env
+.idea/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.venv-desktop/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.DS_Store
+model_config.json
+personal_assistant.local.json
+webui/dist/
+webui/node_modules/
+desktop-pet/node_modules/
+electron-webui/node_modules/
+build/
+dist/
+webui/public/assets/
+templates/USER.local.md
+templates/*.local.md
+logs/
+
+# Runtime-generated private data (long-term memory / chat history / token usage)
+memory/
+
+# Agent Team runtime state (roster / inbox / independent threads)
+.team/

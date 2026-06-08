@@ -1,0 +1,353 @@
+  .chat-body {
+    @apply relative flex min-h-0 flex-1 flex-col overflow-x-hidden;
+  }
+
+  .messages-pane {
+    @apply min-h-0 flex-1 overflow-x-hidden overflow-y-auto py-5;
+    padding-inline: clamp(1rem, 3.2vw, 3.75rem);
+    background:
+      radial-gradient(circle at 50% 0%, rgb(var(--seal) / 0.055), transparent 34rem),
+      linear-gradient(90deg, transparent, rgb(var(--jade) / 0.045) 49.7%, rgb(var(--jade) / 0.045) 50.3%, transparent);
+  }
+
+  .message-stack {
+    @apply mx-auto flex w-full max-w-[1000px] min-w-0 flex-col gap-6 pb-6;
+  }
+
+  .welcome-card {
+    @apply mx-auto mt-[7vh] max-w-4xl overflow-hidden rounded-[1.8rem] border border-line/70 bg-paper/85 p-7 shadow-imperial;
+  }
+
+  .welcome-layout {
+    @apply grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_180px];
+  }
+
+  .welcome-hero {
+    @apply mx-auto w-40 opacity-95 drop-shadow-xl md:w-44;
+  }
+
+  .station-orbit {
+    @apply relative mx-auto grid size-40 place-items-center rounded-full border border-line/75;
+    box-shadow: 0 0 3rem rgb(var(--seal) / 0.13), inset 0 0 2rem rgb(var(--jade) / 0.05);
+  }
+
+  .station-orbit::before,
+  .station-orbit::after {
+    content: '';
+    @apply absolute rounded-full border border-line/55;
+  }
+
+  .station-orbit::before {
+    inset: 1.5rem;
+  }
+
+  .station-orbit::after {
+    inset: 3rem;
+  }
+
+  .station-orbit span {
+    @apply size-5 rounded-full bg-seal;
+    box-shadow: 0 0 2rem rgb(var(--seal) / 0.8);
+  }
+
+  .station-orbit i {
+    @apply absolute size-3 rounded-full bg-jade;
+    transform: translateX(5rem);
+    box-shadow: 0 0 1rem rgb(var(--jade) / 0.7);
+  }
+
+  .solar-system {
+    @apply relative mx-auto grid size-44 shrink-0 place-items-center rounded-full;
+    background:
+      radial-gradient(circle, rgb(255 190 70 / 0.08), transparent 24%),
+      radial-gradient(circle, rgb(var(--seal) / 0.12), transparent 72%);
+    box-shadow: inset 0 0 2.5rem rgb(var(--jade) / 0.04);
+  }
+
+  .solar-sun {
+    @apply absolute z-10 rounded-full;
+    width: 1.3rem;
+    height: 1.3rem;
+    background: radial-gradient(circle at 35% 32%, rgb(255 248 180), rgb(255 172 42) 45%, rgb(255 91 30));
+    box-shadow: 0 0 0.7rem rgb(255 181 45 / 0.95), 0 0 1.6rem rgb(255 106 35 / 0.58);
+  }
+
+  .planet-orbit {
+    @apply absolute rounded-full border border-line/45;
+    animation: solar-orbit linear infinite;
+  }
+
+  .planet {
+    @apply absolute rounded-full;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0.45rem currentColor;
+  }
+
+  .orbit-mercury { width: 2.2rem; height: 2.2rem; animation-duration: 5s; }
+  .orbit-venus { width: 3.25rem; height: 3.25rem; animation-duration: 7s; }
+  .orbit-earth { width: 4.4rem; height: 4.4rem; animation-duration: 9s; }
+  .orbit-mars { width: 5.5rem; height: 5.5rem; animation-duration: 12s; }
+  .orbit-jupiter { width: 6.8rem; height: 6.8rem; animation-duration: 17s; }
+  .orbit-saturn { width: 8rem; height: 8rem; animation-duration: 22s; }
+  .orbit-uranus { width: 9.2rem; height: 9.2rem; animation-duration: 28s; }
+  .orbit-neptune { width: 10.4rem; height: 10.4rem; animation-duration: 34s; }
+
+  .mercury { width: 0.34rem; height: 0.34rem; color: #aeb5bd; background: currentColor; }
+  .venus { width: 0.5rem; height: 0.5rem; color: #e9b95e; background: currentColor; }
+  .earth { width: 0.56rem; height: 0.56rem; color: #42a5ff; background: radial-gradient(circle at 65% 35%, #64e29b 0 18%, currentColor 20%); }
+  .mars { width: 0.43rem; height: 0.43rem; color: #ef7048; background: currentColor; }
+  .jupiter { width: 0.96rem; height: 0.96rem; color: #dfb285; background: repeating-linear-gradient(0deg, #9a694e 0 1px, #dfb285 1px 3px); }
+  .saturn { width: 0.82rem; height: 0.82rem; color: #e4c984; background: currentColor; }
+  .saturn::after {
+    content: '';
+    position: absolute;
+    inset: 38% -45%;
+    border: 1px solid rgb(243 217 146 / 0.9);
+    border-radius: 50%;
+    transform: rotate(-18deg);
+  }
+  .uranus { width: 0.69rem; height: 0.69rem; color: #83e8e4; background: currentColor; }
+  .neptune { width: 0.67rem; height: 0.67rem; color: #497dff; background: currentColor; }
+
+  @keyframes solar-orbit {
+    to { transform: rotate(360deg); }
+  }
+
+  .welcome-card h1 {
+    @apply font-display text-5xl font-black leading-tight text-ink;
+  }
+
+  .welcome-card p {
+    @apply mt-4 text-base leading-8 text-muted;
+  }
+
+  .message-row {
+    @apply relative flex w-full min-w-0 items-start gap-3.5;
+    container-type: inline-size;
+  }
+
+  .message-row.assistant {
+    padding-left: clamp(0rem, 2vw, 2.5rem);
+  }
+
+  .message-row.user {
+    @apply justify-end;
+    padding-right: clamp(0rem, 2vw, 2.5rem);
+  }
+
+  .message-row.scheduler-trigger {
+    @apply justify-center;
+  }
+
+  .message-row.user .avatar {
+    @apply order-2;
+  }
+
+  .message-cluster {
+    @apply flex min-w-0 flex-col gap-2;
+    max-width: min(760px, calc(100% - 4.75rem));
+  }
+
+  .message-cluster.user {
+    @apply items-end;
+    max-width: min(620px, calc(100% - 4.75rem));
+  }
+
+  .avatar {
+    @apply relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-[1.25rem] border font-display text-lg font-black shadow-lg;
+  }
+
+  .avatar.user {
+    @apply border-ink/15 bg-ink text-paper shadow-ink/10;
+  }
+
+  .avatar.assistant {
+    @apply border-seal/25 bg-seal text-paper shadow-seal/20;
+  }
+
+  .avatar.assistant::after,
+  .avatar.user::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 rounded-[1.35rem];
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18), inset 0 -0.8rem 1.2rem rgb(0 0 0 / 0.16);
+  }
+
+  .pixel-avatar {
+    image-rendering: pixelated;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .terminal-avatar {
+    @apply grid size-full place-items-center font-mono text-xl font-black tracking-widest;
+  }
+
+  .terminal-avatar.moss {
+    text-shadow: 0 0 1rem rgb(var(--seal) / 0.85);
+  }
+
+  .brand-seal,
+  .brand-seal-sm {
+    image-rendering: pixelated;
+    display: block;
+  }
+
+  .brand-seal-sm {
+    @apply size-10;
+    transform: scale(1.18);
+  }
+
+  .message-meta {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted;
+  }
+
+  .message-meta span {
+    @apply grid size-6 place-items-center rounded-full border bg-paper font-display text-xs font-black tracking-normal;
+  }
+
+  .message-meta small {
+    @apply font-normal tracking-[0.2em];
+  }
+
+  .message-meta.user {
+    @apply mr-1 text-jade/70;
+  }
+
+  .message-meta.user span {
+    @apply border-jade/25 bg-jade/10 text-jade;
+  }
+
+  .message-meta.assistant {
+    @apply ml-1 text-seal/70;
+  }
+
+  .message-meta.assistant span {
+    @apply border-seal/20 bg-seal/10 text-seal;
+  }
+
+  .scheduler-trigger-card {
+    @apply w-full max-w-[720px] rounded-lg border border-line/70 bg-paper/75 px-5 py-4 text-ink shadow-insetPaper;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.5),
+      0 0.8rem 1.8rem rgb(var(--ink) / 0.06);
+  }
+
+  .scheduler-trigger-head {
+    @apply flex min-w-0 items-center gap-3;
+  }
+
+  .scheduler-trigger-icon {
+    @apply grid size-9 shrink-0 place-items-center rounded-lg border border-jade/25 bg-jade/10 font-display text-sm font-black text-jade;
+  }
+
+  .scheduler-trigger-title {
+    @apply truncate text-sm font-semibold text-ink;
+  }
+
+  .scheduler-trigger-name {
+    @apply truncate font-mono text-xs text-muted;
+  }
+
+  .scheduler-trigger-body {
+    @apply mt-3 border-t border-line/55 pt-3 text-sm leading-7 text-ink;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  .bubble {
+    @apply relative min-w-0 max-w-full border px-5 py-4 text-[15px] leading-8;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+    box-shadow:
+      0 1.2rem 2.4rem rgb(var(--ink) / 0.08),
+      0 0.18rem 0.45rem rgb(var(--ink) / 0.06);
+  }
+
+  .bubble.user {
+    @apply rounded-[1.45rem] rounded-tr-[0.55rem] border-jade/25 text-ink;
+    max-width: min(620px, 100%);
+    background:
+      radial-gradient(circle at 16% 12%, rgb(var(--jade) / 0.13), transparent 13rem),
+      linear-gradient(145deg, rgb(24 34 38), rgb(10 16 19));
+    box-shadow:
+      0 1rem 2rem rgb(0 0 0 / 0.28),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+
+  .user-skill-slash {
+    @apply font-mono font-black text-jade;
+  }
+
+  .bubble.assistant {
+    @apply rounded-[1.55rem] rounded-tl-[0.65rem] border-line/75 text-ink;
+    background:
+      linear-gradient(90deg, rgb(var(--seal) / 0.08), transparent 0.36rem),
+      radial-gradient(circle at 100% 0%, rgb(var(--amber) / 0.075), transparent 15rem),
+      linear-gradient(180deg, rgb(var(--paper) / 0.98), rgb(var(--paper-2) / 0.72));
+    box-shadow:
+      0 1rem 2.4rem rgb(var(--ink) / 0.08),
+      inset 0 1px 0 rgb(255 255 255 / 0.58),
+      inset 0 -1px 0 rgb(var(--line) / 0.22);
+  }
+
+  .bubble.user::after,
+  .bubble.assistant::after {
+    content: '';
+    @apply absolute top-4 size-3 rotate-45 border;
+  }
+
+  .bubble.user::after {
+    @apply -right-1 border-jade/25 bg-paper2;
+  }
+
+  .bubble.assistant::after {
+    @apply -left-1 border-line/70 bg-paper;
+  }
+
+  .bubble.assistant::before {
+    content: 'M';
+    @apply pointer-events-none absolute right-5 top-4 font-display text-4xl font-black leading-none text-seal/5;
+  }
+
+  .bubble.streaming {
+    @apply relative pr-8;
+  }
+
+  .bubble.streaming::after {
+    content: '';
+    @apply absolute bottom-4 right-4 size-2 rounded-full bg-amber animate-pulse-seal;
+  }
+
+  .flow-body {
+    @apply flex min-w-0 flex-col items-start gap-3;
+    max-width: min(760px, calc(100% - 4.75rem));
+  }
+
+  .assistant-toolbar {
+    @apply flex w-full items-center justify-between gap-3 px-1;
+  }
+
+  .assistant-toolbar.ghost {
+    @apply justify-start;
+  }
+
+  .copy-message-button {
+    @apply inline-flex min-h-8 items-center gap-1.5 rounded-full border border-line/60 bg-paper/85 px-3 py-1 text-[11px] font-semibold text-muted opacity-70 shadow-sm transition hover:border-seal/35 hover:bg-seal/10 hover:text-seal hover:opacity-100;
+    backdrop-filter: blur(10px);
+  }
+
+  .copy-message-button .action-icon {
+    @apply size-4;
+    image-rendering: pixelated;
+    transform: scale(1.2);
+    transform-origin: center;
+  }
+
+  .message-row.assistant:hover .copy-message-button,
+  .copy-message-button:focus-visible {
+    @apply opacity-100;
+  }
